@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceiling Mater - Professional Ceiling Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#ffffff',
+                        foreground: '#0f172a',
+                        muted: '#f8fafc',
+                        'muted-foreground': '#64748b',
+                        card: '#ffffff',
+                        'card-foreground': '#0f172a',
+                        border: '#e2e8f0',
+                        primary: '#3b82f6',
+                        'primary-foreground': '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations and effects */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax {
+            will-change: transform;
+        }
+
+        .counter {
+            font-variant-numeric: tabular-nums;
+            transition: all 0.3s ease-out;
+        }
+
+        .fade-in:nth-child(1) { transition-delay: 0.1s; }
+        .fade-in:nth-child(2) { transition-delay: 0.2s; }
+        .fade-in:nth-child(3) { transition-delay: 0.3s; }
+        .fade-in:nth-child(4) { transition-delay: 0.4s; }
+
+        html { scroll-behavior: smooth; }
+
+        .group:hover .counter {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+        }
+
+        .stats-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #bfdbfe;
+            border: 1px solid #93c5fd;
+        }
+
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: currentColor;
+        }
+
+        .icon-lg {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        /* Navigation styles */
+        .nav-header {
+            background: rgba(30, 58, 138, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(147, 197, 253, 0.2);
+        }
+
+        .nav-header.scrolled {
+            background: rgba(30, 58, 138, 0.98);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #93c5fd;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #93c5fd;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger.open {
+            transform: rotate(90deg);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="nav-header fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold text-white">Ceiling Mater</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-white px-3 py-2">Home</a>
+                        <a href="#services" class="nav-link text-white px-3 py-2">Services</a>
+                        <a href="#about" class="nav-link text-white px-3 py-2">About</a>
+                        <a href="#location" class="nav-link text-white px-3 py-2">Location</a>
+                        <a href="#contact" class="nav-link text-white px-3 py-2">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Contact Button (Desktop) -->
+                <div class="hidden md:block">
+                    <a href="tel:+27842949125" class="btn btn-primary text-sm px-4 py-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="hamburger" id="mobile-menu-button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 left-0 w-full h-screen bg-blue-900 md:hidden" id="mobile-menu">
+            <div class="px-6 pt-6 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-3 text-white text-lg border-b border-blue-800 hover:bg-blue-800 transition-colors">Home</a>
+                <a href="#services" class="block px-3 py-3 text-white text-lg border-b border-blue-800 hover:bg-blue-800 transition-colors">Services</a>
+                <a href="#about" class="block px-3 py-3 text-white text-lg border-b border-blue-800 hover:bg-blue-800 transition-colors">About</a>
+                <a href="#location" class="block px-3 py-3 text-white text-lg border-b border-blue-800 hover:bg-blue-800 transition-colors">Location</a>
+                <a href="#contact" class="block px-3 py-3 text-white text-lg border-b border-blue-800 hover:bg-blue-800 transition-colors">Contact</a>
+                <div class="pt-4">
+                    <a href="tel:+27842949125" class="btn btn-primary w-full">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-bg text-white overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-slate-900/40 parallax" data-speed="0.3"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">Ceiling Mater</h1>
+                <p class="text-xl md:text-2xl mb-4 text-blue-200 font-light">Professional Ceiling Solutions</p>
+                <p class="text-lg md:text-xl mb-12 text-blue-100/80 max-w-3xl mx-auto">
+                    Expert ceiling installation, repair, and maintenance services. Transforming spaces with precision
+                    craftsmanship and years of experience.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="mailto:flamefyah93@gmail.com" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        Email Us
+                    </a>
+                    <a href="tel:+27842949125" class="btn btn-outline">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6 bg-background">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-foreground">Our Services</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Comprehensive ceiling solutions tailored to your needs with professional craftsmanship and attention to detail.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card fade-in group transition-all duration-300">
+                    <div class="p-8">
+                        <div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="icon-lg text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22,4 12,14.01 9,11.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-foreground">Ceiling Installation</h3>
+                        <p class="text-muted-foreground">Professional installation of new ceilings with precision and quality materials for lasting results.</p>
+                    </div>
+                </div>
+
+                <div class="card fade-in group transition-all duration-300">
+                    <div class="p-8">
+                        <div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="icon-lg text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21,13.89 7,23 12,20 17,23 15.79,13.88"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-foreground">Ceiling Repair</h3>
+                        <p class="text-muted-foreground">Expert repair services for damaged ceilings, restoring them to perfect condition with seamless finishes.</p>
+                    </div>
+                </div>
+
+                <div class="card fade-in group transition-all duration-300">
+                    <div class="p-8">
+                        <div class="mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="icon-lg text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-foreground">Maintenance Services</h3>
+                        <p class="text-muted-foreground">Regular maintenance and inspection services to keep your ceilings in optimal condition year-round.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="about" class="py-20 px-6 stats-bg text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Our Track Record</h2>
+                <p class="text-xl text-blue-200 max-w-3xl mx-auto">
+                    Years of experience delivering exceptional ceiling solutions with proven results and satisfied customers.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="fade-in text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="icon-lg text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 0-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter text-blue-300 transition-all duration-500 hover:scale-110" id="projects-counter">
+                        0+
+                    </div>
+                    <div class="text-lg text-blue-200">Projects Completed</div>
+                </div>
+
+                <div class="fade-in text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="icon-lg text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"/>
+                            <polyline points="8.21,13.89 7,23 12,20 17,23 15.79,13.88"/>
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter text-blue-300 transition-all duration-500 hover:scale-110" id="experience-counter">
+                        0+
+                    </div>
+                    <div class="text-lg text-blue-200">Years of Experience</div>
+                </div>
+
+                <div class="fade-in text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="icon-lg text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter text-blue-300 transition-all duration-500 hover:scale-110" id="clients-counter">
+                        0+
+                    </div>
+                    <div class="text-lg text-blue-200">Happy Clients</div>
+                </div>
+
+                <div class="fade-in text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg class="icon-lg text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 0-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2 counter text-blue-300 transition-all duration-500 hover:scale-110" id="satisfaction-counter">
+                        0%
+                    </div>
+                    <div class="text-lg text-blue-200">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20 px-6 bg-background">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-in text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-foreground">Find Us</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Located in Port Elizabeth, South Africa, we serve the surrounding areas with professional ceiling services. Get directions and visit us today.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="max-w-2xl mx-auto lg:mx-0">
+                        <div class="card overflow-hidden shadow-lg">
+                            <div class="p-0">
+                                <div class="aspect-video w-full">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52563.36234567890!2d25.5701!3d-33.9608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e7ab7c0f2345678%3A0x9876543210abcdef!2sPort%20Elizabeth%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1234567890123"
+                                        width="100%"
+                                        height="100%"
+                                        style="border: 0;"
+                                        allowfullscreen
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade"
+                                        title="Ceiling Mater Location - Port Elizabeth">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-foreground">Visit Our Location</h3>
+                            <p class="text-muted-foreground mb-6">
+                                We're proudly based in Port Elizabeth, serving the Eastern Cape region with exceptional ceiling solutions. Our central location allows us to provide quick response times and efficient service delivery.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Service Area</h4>
+                                    <p class="text-muted-foreground">Port Elizabeth & surrounding Eastern Cape areas</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Business Hours</h4>
+                                    <p class="text-muted-foreground">Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 8:00 AM - 2:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Emergency Service</h4>
+                                    <p class="text-muted-foreground">24/7 emergency ceiling repairs available</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <a href="tel:+27842949125" class="btn btn-primary w-full sm:w-auto">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                Get Free Quote
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-muted/30">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-foreground">Ready to Transform Your Space?</h2>
+                <p class="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto">
+                    Contact us today for a consultation and let our expert team bring your ceiling vision to life with professional craftsmanship.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <div class="flex items-center gap-3 text-lg">
+                        <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <a href="tel:+27842949125" class="text-foreground hover:text-blue-600 transition-colors">
+                            +27 84 294 9125
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-3 text-lg">
+                        <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <a href="mailto:flamefyah93@gmail.com" class="text-foreground hover:text-blue-600 transition-colors">
+                            flamefyah93@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 hero-bg text-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="fade-in">
+                <h3 class="text-2xl font-bold mb-4">Ceiling Mater</h3>
+                <p class="text-blue-200 mb-6">Professional Ceiling Solutions</p>
+                <div class="flex justify-center items-center gap-2 text-sm text-blue-300">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Serving South Africa with Excellence</span>
+                </div>
+                <div class="mt-8 pt-8 border-t border-blue-800/30 text-sm text-blue-400">
+                    <p>&copy; 2024 Ceiling Mater. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let countersAnimated = false;
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if (entry.target.id === 'stats-section' && !countersAnimated) {
+                        setTimeout(() => {
+                            animateCounters();
+                        }, 500); // Small delay for better visual effect
+                        countersAnimated = true;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements and stats section
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        const statsSection = document.getElementById('stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        function animateCounters() {
+            console.log('[v0] Starting counter animation');
+            
+            const counters = [
+                { element: document.getElementById('projects-counter'), target: 150, suffix: '+' },
+                { element: document.getElementById('experience-counter'), target: 8, suffix: '+' },
+                { element: document.getElementById('clients-counter'), target: 200, suffix: '+' },
+                { element: document.getElementById('satisfaction-counter'), target: 98, suffix: '%' }
+            ];
+            
+            const duration = 3000;
+            const startTime = Date.now();
+            
+            function updateCounters() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function for smooth animation
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                
+                counters.forEach(counter => {
+                    if (counter.element) {
+                        const currentValue = Math.floor(counter.target * easeOutQuart);
+                        counter.element.textContent = currentValue + counter.suffix;
+                    }
+                });
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounters);
+                } else {
+                    // Ensure final values are set
+                    counters.forEach(counter => {
+                        if (counter.element) {
+                            counter.element.textContent = counter.target + counter.suffix;
+                        }
+                    });
+                    console.log('[v0] Counter animation completed');
+                }
+            }
+            
+            requestAnimationFrame(updateCounters);
+        }
+
+        // Parallax scrolling effect
+        function handleScroll() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.getAttribute('data-speed') || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger initial animations for elements already in view
+            const elementsInView = document.querySelectorAll('.fade-in');
+            elementsInView.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+
+        // Navigation functionality
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.querySelector('.hamburger');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('open');
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.nav-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed header
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
